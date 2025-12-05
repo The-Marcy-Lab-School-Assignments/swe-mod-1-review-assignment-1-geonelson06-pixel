@@ -30,7 +30,7 @@ In your response, make sure to cover the following details:
 
 Your response...
 
----
+An expression is any piece of code that produces a value when JavaScript evaluates it. A function call resolves to whatever value is returned from inside that function, so double(5) evaluates to the result of return num * 2. If a function does not have a return statement (or the return does not provide a value), JavaScript automatically returns undefined, which is why some function calls evaluate to undefined.
 
 ## Prompt 2
 
@@ -112,7 +112,41 @@ getFirstLetter() scope:
 - name = ?
 ```
 
----
+Callstack: (recent calls at the top)
+-----------------------------------
+[getFirstLetter()]
+[extractInitials()]
+[buildProfile()]
+[global]
+
+Variables by Scope:
+-----------------------------------
+Global Scope:
+- buildProfile = function
+- createFullName = function
+- extractInitials = function
+- getFirstLetter = function
+- userProfile = undefined (waiting for buildProfile to finish)
+
+buildProfile() scope:
+- firstName = "reuben"
+- lastName = "ogbonna"
+- age = 24
+- fullName = "reuben ogbonna"
+- initials = waiting
+- bio = waiting
+
+createFullName() scope:
+- (no longer active — already returned)
+
+extractInitials() scope:
+- first = "reuben"
+- last = "ogbonna"
+- firstInitial = waiting (waiting for getFirstLetter(first))
+- lastInitial = waiting
+
+getFirstLetter() scope:
+- name = "reuben"
 
 ## Prompt 3
 
@@ -149,7 +183,8 @@ console.log(count);
 
 Your response...
 
----
+In Example A, the function modifies the global count variable, so after calling incrementA(), the global count becomes 1 and console.log(count) prints 1.
+In Example B, a new local variable named count is created inside the function, which shadows the global variable; the global count is never changed. Because of this local scope shadowing, the final console.log(count) prints 0.
 
 ## Prompt 4
 
@@ -175,7 +210,7 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 Your response...
 
----
+I would choose Approach B because it avoids mutating the original array and doesn’t risk removing the wrong element if .indexOf() returns -1. A potential bug in Approach A is that calling students.splice(-1, 1) would accidentally remove the last student if the name isn’t found. The tradeoff is that Approach A is shorter and more direct, while Approach B is safer and more predictable but requires creating a new array.
 
 ## Prompt 5
 
@@ -183,9 +218,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - Adds a value to the end of the array (mutating).
+- `pop()` - Removes and returns the last element of the array (mutating).
+- `shift()` - Removes and returns the first element of the array (mutating).
+- `unshift(value)` - Adds a value to the beginning of the array (mutating).
+- `splice(index, deleteCount)` - Removes or replaces elements at a specific position (mutating).
+- `slice(start, end)` - Returns a shallow copy of a section of the array without changing the original (non-mutating).
